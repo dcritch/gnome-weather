@@ -1,0 +1,14 @@
+/* Stylesheet for Weather Extension */
+
+.weather-label {
+    padding: 0 8px;
+}
+
+.weather-title {
+    font-weight: bold;
+}
+
+.popup-menu-item {
+    padding: 4px 8px;
+    font-size: 10pt;
+}

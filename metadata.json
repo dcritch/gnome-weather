@@ -1,0 +1,11 @@
+{
+  "name": "Weather",
+  "description": "Display current weather conditions and forecast from a weewx RSS feed in the GNOME Shell panel",
+  "uuid": "weather@dcritch.github.com",
+  "shell-version": [
+    "49",
+    "50"
+  ],
+  "version": 1.260902,
+  "url": "https://github.com/dcritch/gnome-weather"
+}
