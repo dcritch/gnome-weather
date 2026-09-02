@@ -1,21 +1,27 @@
 # GNOME Shell Weather Extension
 
 A GNOME Shell extension that displays the current temperature and forecast
-from a [weewx](https://weewx.com/) RSS feed in your desktop panel. Converted
-from the original [Argos](https://github.com/p-e-w/argos) script,
-`weather.py`, to a native extension so it no longer depends on Argos.
+from your own [weewx](https://weewx.com/) weather station's RSS feed in your
+desktop panel. It's specific to weewx: the temperature parsing expects the
+line format weewx's default RSS template emits, so it won't work against an
+arbitrary weather RSS feed. Converted from the original
+[Argos](https://github.com/p-e-w/argos) script, `weather.py`, to a native
+extension so it no longer depends on Argos.
 
 ## Features
 
 - **Panel Indicator**: Shows the current temperature (e.g. `🌡️ 21.3C`)
 - **Popup Menu**: Click the indicator to see the full forecast feed
 - **Auto-Refresh**: Automatically refetches the feed every 5 minutes
-- **Configurable Feed URL**: Point at any weewx (or compatible) RSS feed
+- **Configurable Feed URL**: Point at your own weewx instance's RSS feed URL
 
 ## Requirements
 
 - GNOME Shell 49 or 50
-- Network connectivity to the configured weather feed
+- A [weewx](https://weewx.com/) weather station instance with its RSS report
+  enabled (RSS is one of weewx's built-in report types; see the
+  [weewx documentation](https://weewx.com/docs/) for enabling it)
+- Network connectivity to that weewx instance's RSS feed
 
 ## Installation
 
@@ -43,6 +49,9 @@ Edit `~/.config/gnome-weather/config.ini`:
 [weather]
 feed-url=http://weather.xana.du/weewx/rss.xml
 ```
+
+`feed-url` must point at a weewx RSS feed (typically served at a path like
+`/weewx/rss.xml`, depending on how your weewx instance is configured).
 
 If the config file is missing or unreadable, the extension falls back to the
 default feed URL above. Changes take effect the next time the extension
