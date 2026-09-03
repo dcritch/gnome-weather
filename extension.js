@@ -12,8 +12,8 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 const REFRESH_INTERVAL = 300; // seconds
 const FETCH_TIMEOUT = 2; // seconds
-const DEFAULT_FEED_URL = 'http://weather.xana.du/weewx/rss.xml';
-const SITE_URL = 'http://weather.xana.du';
+const DEFAULT_FEED_URL = 'http://weather.example.com/weewx/rss.xml';
+const SITE_URL = 'http://weather.example.com';
 
 const WeatherIndicator = GObject.registerClass(
 class WeatherIndicator extends PanelMenu.Button {

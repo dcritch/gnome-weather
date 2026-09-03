@@ -47,7 +47,7 @@ Edit `~/.config/gnome-weather/config.ini`:
 
 ```ini
 [weather]
-feed-url=http://weather.xana.du/weewx/rss.xml
+feed-url=http://weather.example.com/weewx/rss.xml
 ```
 
 `feed-url` must point at a weewx RSS feed (typically served at a path like

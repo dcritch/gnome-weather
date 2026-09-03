@@ -1,2 +1,2 @@
 [weather]
-feed-url=http://weather.xana.du/weewx/rss.xml
+feed-url=http://weather.example.com/weewx/rss.xml
