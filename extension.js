@@ -13,7 +13,6 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 const REFRESH_INTERVAL = 300; // seconds
 const FETCH_TIMEOUT = 2; // seconds
 const DEFAULT_FEED_URL = 'http://weather.example.com/weewx/rss.xml';
-const SITE_URL = 'http://weather.example.com';
 
 const WeatherIndicator = GObject.registerClass(
 class WeatherIndicator extends PanelMenu.Button {
@@ -38,9 +37,10 @@ class WeatherIndicator extends PanelMenu.Button {
         this._menuSection = new PopupMenu.PopupMenuSection();
         this.menu.addMenuItem(this._menuSection);
 
-        let siteItem = new PopupMenu.PopupMenuItem(SITE_URL);
+        const siteUrl = this._feedUrl.slice(0, this._feedUrl.lastIndexOf('/') + 1);
+        let siteItem = new PopupMenu.PopupMenuItem(siteUrl);
         siteItem.connect('activate', () => {
-            Gio.app_info_launch_default_for_uri(SITE_URL, null);
+            Gio.app_info_launch_default_for_uri(siteUrl, null);
         });
         this.menu.addMenuItem(siteItem);
 
