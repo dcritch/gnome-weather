@@ -134,19 +134,15 @@ class WeatherIndicator extends PanelMenu.Button {
     }
 
     _parseRss(xml) {
-        const entries = [];
-        const itemRe = /<item>([\s\S]*?)<\/item>/g;
-        let match;
+        const match = /<item>([\s\S]*?)<\/item>/.exec(xml);
+        if (!match)
+            return [];
 
-        while ((match = itemRe.exec(xml)) !== null) {
-            const itemXml = match[1];
-            entries.push({
-                title: this._extractTag(itemXml, 'title'),
-                summary: this._extractTag(itemXml, 'description')
-            });
-        }
-
-        return entries;
+        const itemXml = match[1];
+        return [{
+            title: this._extractTag(itemXml, 'title'),
+            summary: this._extractTag(itemXml, 'description')
+        }];
     }
 
     // Mirrors weather.py's extraction: first line of the first entry's
