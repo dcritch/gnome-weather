@@ -145,15 +145,24 @@ class WeatherIndicator extends PanelMenu.Button {
         }];
     }
 
-    // Mirrors weather.py's extraction: first line of the first entry's
-    // description, split on spaces, third token, with any trailing ';'
-    // stripped (the weewx template emits lines like "Temperature: 21.3C;").
+    // Finds the line starting with "Outside Temperature:" in the first
+    // entry's description, rather than assuming it's always the first line:
+    // when the station isn't reporting, weewx can reorder lines so that
+    // "Inside Temperature: ..." comes first instead. Once found, the value
+    // is the third space-delimited token, with any trailing ';' stripped
+    // (the weewx template emits lines like "Outside Temperature: 21.3C;").
     _currentTemperature() {
         if (!this._entries || this._entries.length === 0)
             return null;
 
-        const firstLine = this._entries[0].summary.split('\n')[0];
-        const parts = firstLine.split(' ');
+        const outsideLine = this._entries[0].summary
+            .split('\n')
+            .map(line => line.trim())
+            .find(line => line.startsWith('Outside Temperature:'));
+        if (!outsideLine)
+            return null;
+
+        const parts = outsideLine.split(' ');
         if (parts.length < 3)
             return null;
 
